@@ -205,8 +205,8 @@
     }
 
     .gate-card {
-      max-width: 540px;
-      margin: 28px auto;
+      max-width: 460px;
+      margin: 36px auto;
       background: var(--card-bg);
       border-radius: 20px;
       padding: 24px;
@@ -545,61 +545,23 @@
           <span class="logo-lola">LOLA</span>
           <span class="logo-store">Store</span>
         </div>
-        <h2>Acesso LOLA Store — 3 Números Autorizados</h2>
+        <h2>Acesso LOLA Store</h2>
         <p class="subtitle">
-          Somente os <strong>3 números cadastrados</strong> (você, sua filha e seu parceiro) podem liberar o uso do sistema neste aparelho após confirmar o código enviado no WhatsApp.
+          Digite a senha única para abrir o sistema no celular ou navegador.
         </p>
       </div>
 
-            <div class="field">
-        <label>Senha Única de Acesso (opcional / padrão: LOLA2026)</label>
-        <input id="masterPassInput" type="password" placeholder="Digite LOLA2026 ou sua senha única" />
-      </div>
-
       <div class="field">
-        <label>Quem está acessando?</label>
-        <select id="roleSelect" onchange="fillPresetPhone()">
-          <option value="0">1º Número — Proprietário (Você)</option>
-          <option value="1">2º Número — Filha</option>
-          <option value="2">3º Número — Parceiro(a)</option>
-        </select>
+        <label>Senha Única de Acesso</label>
+        <input id="masterPassInput" type="password" placeholder="Digite a senha única" onkeydown="if(event.key==='Enter') unlockWithPassword()" />
       </div>
 
-      <div class="field">
-        <label>Número do Celular / WhatsApp (com DDD)</label>
-        <input id="authPhoneInput" type="tel" placeholder="(16) 99999-0001" />
-      </div>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-primary" style="flex:1;" onclick="sendWhatsAppCode()">
-          Enviar Código no WhatsApp
-        </button>
-        <button class="btn btn-secondary" onclick="toggleAuthorizedManager()">
-          Gerenciar os 3 Números
-        </button>
-      </div>
-
-      <div id="codeStepBox" class="code-box" style="display:none;">
-        <p id="codeInfoText"></p>
-        <div class="field" style="margin-top:8px;">
-          <label>Digite o código de 6 dígitos confirmado no WhatsApp</label>
-          <input id="codeInput" type="text" maxlength="6" placeholder="000000" />
-        </div>
-        <button class="btn btn-success" style="width:100%;" onclick="verifyWhatsAppCode()">
-          Confirmar Número e Abrir LOLA Store
-        </button>
-      </div>
-
-      <div id="authorizedManagerBox" class="code-box" style="display:none; margin-top:14px;">
-        <h3 style="font-size:14px; margin-bottom:8px;">Configurar os 3 Números Autorizados</h3>
-        <div class="field"><label>Número 1 (Seu número)</label><input id="cfgPhone0" type="tel" /></div>
-        <div class="field"><label>Número 2 (Sua filha)</label><input id="cfgPhone1" type="tel" /></div>
-        <div class="field"><label>Número 3 (Seu parceiro)</label><input id="cfgPhone2" type="tel" /></div>
-        <button class="btn btn-primary btn-sm" onclick="saveAuthorizedPhones()">Salvar 3 Números</button>
-      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="unlockWithPassword()">
+        Entrar na LOLA Store
+      </button>
 
       <div class="notice">
-        <strong>Como funciona:</strong> o navegador do celular não lê o número do chip sozinho nem bloqueia o download do arquivo antes de baixar, mas exige o número cadastrado e o código de confirmação no WhatsApp para abrir e usar o aplicativo da <strong>LOLA Store</strong>.
+        <strong>Acesso direto por senha:</strong> a tela de bloqueio por número de celular e código foi removida para liberar o sistema com a senha única.
       </div>
     </section>
 
@@ -612,7 +574,7 @@
         <button class="tab-btn" data-tab="crediario" onclick="switchTab('crediario')">5. Conta da Casa</button>
         <button class="tab-btn" data-tab="fornecedores" onclick="switchTab('fornecedores')">6. Fornecedores & Dossiês</button>
         <button class="tab-btn" data-tab="ia" onclick="switchTab('ia')">7. IA & Propaganda</button>
-        <button class="tab-btn" data-tab="conexoes" onclick="switchTab('conexoes')">8. Conexões & 3 Números</button>
+        <button class="tab-btn" data-tab="conexoes" onclick="switchTab('conexoes')">8. Conexões</button>
         <button class="tab-btn" data-tab="vitrine" onclick="switchTab('vitrine')">9. Vitrine Pix</button>
       </nav>
 
@@ -810,7 +772,7 @@
       </section>
 
       <section id="tab-conexoes" class="panel card">
-        <h2>Conexões (WhatsApp, Instagram, Facebook) e 3 Números</h2>
+        <h2>Conexões (WhatsApp, Instagram, Facebook)</h2>
         <div class="grid-2">
           <div class="code-box">
             <h3 style="font-size:15px; margin-bottom:8px;">Instagram e Facebook</h3>
@@ -820,13 +782,6 @@
             <div class="field"><label>Senha Exclusiva do Cofre na LOLA Store</label><input id="socialVaultPass" type="password" placeholder="Crie uma senha exclusiva" /></div>
             <button class="btn btn-primary btn-sm" onclick="saveSocialConnection()">Salvar Conexão</button>
             <div id="socialSavedList" style="margin-top:10px; font-size:12px;"></div>
-          </div>
-          <div class="code-box">
-            <h3 style="font-size:15px; margin-bottom:8px;">3 Números Autorizados</h3>
-            <div class="field"><label>1º Número (Você)</label><input id="tabPhone0" type="tel" /></div>
-            <div class="field"><label>2º Número (Filha)</label><input id="tabPhone1" type="tel" /></div>
-            <div class="field"><label>3º Número (Parceiro)</label><input id="tabPhone2" type="tel" /></div>
-            <button class="btn btn-success btn-sm" onclick="saveAuthorizedPhonesFromTab()">Atualizar 3 Números</button>
           </div>
         </div>
       </section>
@@ -861,11 +816,10 @@
 
   <script>
     const STORAGE_KEY = "LOLA_STORE_DB_V1";
+    const SENHA_UNICA_LOLA = "LOLA2026";
+    const SESSION_KEY = "LOLA_STORE_UNLOCKED_V1";
+
     const defaultData = {
-      authorizedPhones: ["(16) 99100-0001", "(16) 99100-0002", "(16) 99100-0003"],
-      activePhone: "",
-      pendingCode: "",
-      pendingPhone: "",
       pixKey: "contato@lolastore.com.br",
       products: [
         { id: "P1", name: "Conjunto Canelado Lola", type: "Conjunto", size: "M", cost: 45, margin: 100, price: 90, qty: 6, promo: true, desc: "Conjunto feminino em malha canelada com ótimo caimento.", photo: "" },
@@ -898,10 +852,7 @@
         const parsed = JSON.parse(raw);
         return {
           ...structuredClone(defaultData),
-          ...parsed,
-          authorizedPhones: Array.isArray(parsed.authorizedPhones) && parsed.authorizedPhones.length === 3
-            ? parsed.authorizedPhones
-            : structuredClone(defaultData.authorizedPhones)
+          ...parsed
         };
       } catch (e) {
         return structuredClone(defaultData);
@@ -912,7 +863,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
     }
 
-    function normalizePhone(v) { return (v || "").replace(/\D/g, ""); }
     function fmtMoney(n) { return Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 
     function showToast(msg) {
@@ -929,80 +879,20 @@
       else { pill.textContent = "Offline"; pill.className = "pill pill-off"; }
     }
 
-    function fillPresetPhone() {
-      const idx = Number(document.getElementById("roleSelect").value || 0);
-      document.getElementById("authPhoneInput").value = db.authorizedPhones[idx] || "";
-    }
-
-    function toggleAuthorizedManager() {
-      const box = document.getElementById("authorizedManagerBox");
-      box.style.display = box.style.display === "none" ? "block" : "none";
-      syncPhoneInputs();
-    }
-
-    function saveAuthorizedPhones() {
-      const p0 = document.getElementById("cfgPhone0").value.trim();
-      const p1 = document.getElementById("cfgPhone1").value.trim();
-      const p2 = document.getElementById("cfgPhone2").value.trim();
-      if (!p0 || !p1 || !p2) return showToast("Preencha os 3 números autorizados.");
-      db.authorizedPhones = [p0, p1, p2];
-      saveDb();
-      fillPresetPhone();
-      syncPhoneInputs();
-      showToast("3 números autorizados salvos!");
-    }
-
-    function saveAuthorizedPhonesFromTab() {
-      const p0 = document.getElementById("tabPhone0").value.trim();
-      const p1 = document.getElementById("tabPhone1").value.trim();
-      const p2 = document.getElementById("tabPhone2").value.trim();
-      if (!p0 || !p1 || !p2) return showToast("Preencha os 3 números.");
-      db.authorizedPhones = [p0, p1, p2];
-      saveDb();
-      syncPhoneInputs();
-      showToast("3 números atualizados!");
-    }
-
-    function syncPhoneInputs() {
-      ["tabPhone0", "cfgPhone0"].forEach(id => { const el = document.getElementById(id); if (el) el.value = db.authorizedPhones[0] || ""; });
-      ["tabPhone1", "cfgPhone1"].forEach(id => { const el = document.getElementById(id); if (el) el.value = db.authorizedPhones[1] || ""; });
-      ["tabPhone2", "cfgPhone2"].forEach(id => { const el = document.getElementById(id); if (el) el.value = db.authorizedPhones[2] || ""; });
-    }
-
-    const SENHA_UNICA_LOLA = "LOLA2026";
-    function sendWhatsAppCode() {
+    function unlockWithPassword() {
       const passEl = document.getElementById("masterPassInput");
       const typedPass = passEl ? passEl.value.trim() : "";
-      if (typedPass && typedPass !== SENHA_UNICA_LOLA) {
-        return showToast("Senha única incorreta!");
+      if (typedPass !== SENHA_UNICA_LOLA) {
+        return showToast("Senha única incorreta! Use LOLA2026.");
       }
-      const phone = document.getElementById("authPhoneInput").value.trim();
-      const norm = normalizePhone(phone);
-      const allowedNorms = db.authorizedPhones.map(normalizePhone);
-      if (!norm || !allowedNorms.includes(norm)) return showToast("Acesso bloqueado: número não autorizado.");
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      db.pendingCode = code;
-      db.pendingPhone = phone;
-      saveDb();
-      document.getElementById("codeStepBox").style.display = "block";
-      document.getElementById("codeInfoText").innerHTML = `Código de confirmação WhatsApp para <strong>${phone}</strong>: <strong>${code}</strong>`;
-      document.getElementById("codeInput").value = code;
-      showToast("Código gerado para confirmação no WhatsApp!");
-    }
-
-    function verifyWhatsAppCode() {
-      const typed = document.getElementById("codeInput").value.trim();
-      if (!db.pendingCode || typed !== db.pendingCode) return showToast("Código inválido.");
-      db.activePhone = db.pendingPhone;
-      db.pendingCode = "";
-      saveDb();
+      localStorage.setItem(SESSION_KEY, "1");
       unlockApp();
     }
 
     function unlockApp() {
       document.getElementById("authGate").style.display = "none";
       document.getElementById("appShell").style.display = "block";
-      document.getElementById("activeUserLabel").textContent = `Autorizado: ${db.activePhone || db.authorizedPhones[0]} • LOLA Store`;
+      document.getElementById("activeUserLabel").textContent = "Acesso liberado • LOLA Store";
       renderAll();
       showToast("Acesso liberado na LOLA Store!");
     }
@@ -1193,7 +1083,9 @@
       db.chatHistory.push({ role: "user", text });
       const low = text.toLowerCase();
       let reply = "";
-      if (low.includes("fornecedor")) reply = "Fornecedores na agenda:\n" + db.suppliers.map(s => `• ${s.name} (${s.price}) — ${s.address}`).join("\n");
+      if (low.includes("fornecedor")) reply = "Fornecedores na agenda:
+" + db.suppliers.map(s => `• ${s.name} (${s.price}) — ${s.address}`).join("
+");
       else if (low.includes("estoque")) reply = `Você tem ${db.products.length} produto(s) no estoque.`;
       else reply = `Vendas à vista: ${fmtMoney(db.salesAvista.reduce((a, b) => a + b.total, 0))} • Conta da Casa em aberto: ${fmtMoney(db.salesCasa.reduce((a, b) => a + b.balance, 0))}`;
       db.chatHistory.push({ role: "ai", text: reply });
@@ -1210,7 +1102,10 @@
       const prod = db.products.find(p => p.id === document.getElementById("promoProductSelect").value);
       if (!prod) return;
       document.getElementById("promoDraftBox").style.display = "block";
-      document.getElementById("promoText").value = `✨ ${prod.promo ? "PROMOÇÃO LOLA STORE! " : ""}${prod.name} (${prod.size})\n${prod.desc}\n💰 Valor: ${fmtMoney(prod.price)}\n📲 Peça já no Pix ou WhatsApp!`;
+      document.getElementById("promoText").value = `✨ ${prod.promo ? "PROMOÇÃO LOLA STORE! " : ""}${prod.name} (${prod.size})
+${prod.desc}
+💰 Valor: ${fmtMoney(prod.price)}
+📲 Peça já no Pix ou WhatsApp!`;
       document.getElementById("promoApprovedMsg").textContent = "";
     }
 
@@ -1272,8 +1167,11 @@
     function sendPixOrderWhatsApp() {
       if (!pixCart.length) return showToast("Escolha ao menos 1 produto.");
       const total = pixCart.reduce((acc, i) => acc + i.price * i.qty, 0);
-      const itemsText = pixCart.map(i => `- ${i.qty}x ${i.name} (${fmtMoney(i.price * i.qty)})`).join("\\n");
-      const msg = encodeURIComponent(`Olá LOLA Store! Quero fechar meu pedido via PIX:\n${itemsText}\nTotal: ${fmtMoney(total)}\nChave Pix: ${db.pixKey}`);
+      const itemsText = pixCart.map(i => `- ${i.qty}x ${i.name} (${fmtMoney(i.price * i.qty)})`).join("\n");
+      const msg = encodeURIComponent(`Olá LOLA Store! Quero fechar meu pedido via PIX:
+${itemsText}
+Total: ${fmtMoney(total)}
+Chave Pix: ${db.pixKey}`);
       window.open(`https://wa.me/?text=${msg}`, "_blank");
     }
     function exportBackup() {
@@ -1356,15 +1254,12 @@
       `).join("");
 
       renderPixCart();
-      syncPhoneInputs();
     }
 
     window.addEventListener("online", updateNetBadge);
     window.addEventListener("offline", updateNetBadge);
     updateNetBadge();
-    fillPresetPhone();
-    syncPhoneInputs();
-    if (db.activePhone && db.authorizedPhones.map(normalizePhone).includes(normalizePhone(db.activePhone))) {
+    if (localStorage.getItem(SESSION_KEY) === "1") {
       unlockApp();
     }
   </script>
