@@ -1,9 +1,23 @@
 {
-  "name": "LOLA Store",
+  "name": "LOLA Store — Sistema de Gestão e Vendas",
   "short_name": "LOLA Store",
+  "description": "Sistema de Gestão, Estoque, Crediário e Vitrine Pix da LOLA Store",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#F7C93E",
   "theme_color": "#E66A1F",
-  "description": "Sistema de gestão, estoque, crediário, fornecedores e vitrine Pix da LOLA Store."
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://lcarsj30-cmyk.github.io/lola-store/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://lcarsj30-cmyk.github.io/lola-store/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

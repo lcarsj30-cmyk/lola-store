@@ -551,6 +551,11 @@
         </p>
       </div>
 
+            <div class="field">
+        <label>Senha Única de Acesso (opcional / padrão: LOLA2026)</label>
+        <input id="masterPassInput" type="password" placeholder="Digite LOLA2026 ou sua senha única" />
+      </div>
+
       <div class="field">
         <label>Quem está acessando?</label>
         <select id="roleSelect" onchange="fillPresetPhone()">
@@ -964,7 +969,13 @@
       ["tabPhone2", "cfgPhone2"].forEach(id => { const el = document.getElementById(id); if (el) el.value = db.authorizedPhones[2] || ""; });
     }
 
+    const SENHA_UNICA_LOLA = "LOLA2026";
     function sendWhatsAppCode() {
+      const passEl = document.getElementById("masterPassInput");
+      const typedPass = passEl ? passEl.value.trim() : "";
+      if (typedPass && typedPass !== SENHA_UNICA_LOLA) {
+        return showToast("Senha única incorreta!");
+      }
       const phone = document.getElementById("authPhoneInput").value.trim();
       const norm = normalizePhone(phone);
       const allowedNorms = db.authorizedPhones.map(normalizePhone);
@@ -1182,9 +1193,7 @@
       db.chatHistory.push({ role: "user", text });
       const low = text.toLowerCase();
       let reply = "";
-      if (low.includes("fornecedor")) reply = "Fornecedores na agenda:
-" + db.suppliers.map(s => `• ${s.name} (${s.price}) — ${s.address}`).join("
-");
+      if (low.includes("fornecedor")) reply = "Fornecedores na agenda:\n" + db.suppliers.map(s => `• ${s.name} (${s.price}) — ${s.address}`).join("\n");
       else if (low.includes("estoque")) reply = `Você tem ${db.products.length} produto(s) no estoque.`;
       else reply = `Vendas à vista: ${fmtMoney(db.salesAvista.reduce((a, b) => a + b.total, 0))} • Conta da Casa em aberto: ${fmtMoney(db.salesCasa.reduce((a, b) => a + b.balance, 0))}`;
       db.chatHistory.push({ role: "ai", text: reply });
@@ -1201,10 +1210,7 @@
       const prod = db.products.find(p => p.id === document.getElementById("promoProductSelect").value);
       if (!prod) return;
       document.getElementById("promoDraftBox").style.display = "block";
-      document.getElementById("promoText").value = `✨ ${prod.promo ? "PROMOÇÃO LOLA STORE! " : ""}${prod.name} (${prod.size})
-${prod.desc}
-💰 Valor: ${fmtMoney(prod.price)}
-📲 Peça já no Pix ou WhatsApp!`;
+      document.getElementById("promoText").value = `✨ ${prod.promo ? "PROMOÇÃO LOLA STORE! " : ""}${prod.name} (${prod.size})\n${prod.desc}\n💰 Valor: ${fmtMoney(prod.price)}\n📲 Peça já no Pix ou WhatsApp!`;
       document.getElementById("promoApprovedMsg").textContent = "";
     }
 
@@ -1266,12 +1272,8 @@ ${prod.desc}
     function sendPixOrderWhatsApp() {
       if (!pixCart.length) return showToast("Escolha ao menos 1 produto.");
       const total = pixCart.reduce((acc, i) => acc + i.price * i.qty, 0);
-      const itemsText = pixCart.map(i => `- ${i.qty}x ${i.name} (${fmtMoney(i.price * i.qty)})`).join("
-");
-      const msg = encodeURIComponent(`Olá LOLA Store! Quero fechar meu pedido via PIX:
-${itemsText}
-Total: ${fmtMoney(total)}
-Chave Pix: ${db.pixKey}`);
+      const itemsText = pixCart.map(i => `- ${i.qty}x ${i.name} (${fmtMoney(i.price * i.qty)})`).join("\\n");
+      const msg = encodeURIComponent(`Olá LOLA Store! Quero fechar meu pedido via PIX:\n${itemsText}\nTotal: ${fmtMoney(total)}\nChave Pix: ${db.pixKey}`);
       window.open(`https://wa.me/?text=${msg}`, "_blank");
     }
     function exportBackup() {

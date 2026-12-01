@@ -1,0 +1,15 @@
+# LOLA STORE — Pacote ZIP Atualizado
+
+Este arquivo `.zip` contém a estrutura completa da **LOLA Store** com o visual laranja/amarelo, as 9 abas de gestão (Vendas, Estoque & Foto, À Vista, Cartão, Conta da Casa, Fornecedores & Dossiês, IA & Propaganda, Conexões & 3 Números e Vitrine Pix) e o fluxo de acesso com os 3 números autorizados + código de confirmação na tela.
+
+## Arquivos incluídos
+- `index.html`: Aplicativo completo corrigido (sem quebras de linha dentro de strings JavaScript).
+- `manifest.json`: Configuração PWA para reconhecimento no PWABuilder e instalação no Android.
+- `sw.js`: Service worker básico para suporte offline.
+
+## Como usar no GitHub e gerar o APK
+1. Extraia o `.zip` no seu aparelho ou computador.
+2. Envie/substitua `index.html`, `manifest.json` e `sw.js` na raiz da branch principal do repositório `lola-store` no GitHub.
+3. Confirme que o **GitHub Pages** está ativo e abra `https://lcarsj30-cmyk.github.io/lola-store/`.
+4. Entre com um dos 3 números autorizados e confirme o código exibido na tela.
+5. Acesse `https://www.pwabuilder.com/`, informe `https://lcarsj30-cmyk.github.io/lola-store/` e gere o pacote **Android (.apk)**.
