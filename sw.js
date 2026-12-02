@@ -1,4 +1,4 @@
-const CACHE_NAME = "lola-store-cache-v1";
+const CACHE_NAME = "lola-store-cache-v2";
 const URLS_TO_CACHE = [
   "./",
   "./index.html",

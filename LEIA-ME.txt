@@ -1,18 +1,14 @@
-# LOLA STORE — Pacote ZIP Atualizado
+# LOLA STORE — Pacote ZIP Atualizado (v2)
 
-Este arquivo `.zip` contém os arquivos reformulados da **LOLA Store** sem a tela de bloqueio por número de celular ou código de WhatsApp — liberando o acesso apenas com a senha única.
+Este pacote contém os arquivos atualizados da **LOLA Store**, prontos para subir no GitHub Pages e gerar o APK no PWABuilder.
 
-## Senha única de acesso
-- Senha: LOLA2026
+## Novidades desta versão
+1. **Acesso direto sem senha**: a tela de senha foi removida; ao abrir no celular ou navegador, o sistema entra direto.
+2. **Vendas com Câmera**: na aba `1. Vendas & Câmera`, você pode abrir a câmera do celular para fotografar a peça e preencher o pedido rapidamente.
+3. **IA Central & Atualizações**: na aba `7. IA Central & Atualizações`, a IA ajuda com diagnóstico de erros, busca de fornecedores, resumo para Imposto de Renda (MEI/IRPF) e permite aplicar atualizações e baixar o `index.html` atualizado.
+4. **Sorteio IA**: na aba `8. Sorteio IA`, a IA sorteia um ganhador aleatório usando as conexões salvas (Instagram, WhatsApp, Facebook).
+5. **Pronto para APK (PWA)**: registro automático do `sw.js` e `manifest.json` configurado.
 
-## Arquivos incluídos neste ZIP
-- `index.html`: Sistema da LOLA Store com entrada apenas por senha única (`LOLA2026`).
-- `manifest.json`: Configuração do aplicativo web (PWA) para leitura no PWABuilder e instalação no celular.
-- `sw.js`: Suporte para funcionamento offline no navegador/aplicativo.
-- `LEIA-ME.txt`: Este guia rápido.
-
-## Como usar
-1. Extraia o arquivo `.zip` no celular ou computador.
-2. Envie ou substitua `index.html`, `manifest.json` e `sw.js` no seu repositório `lola-store` no GitHub (e garanta que o GitHub Pages esteja publicado).
-3. Abra o site em `https://lcarsj30-cmyk.github.io/lola-store/` e digite a senha `LOLA2026`.
-4. Para gerar o pacote Android (`.apk`), cole `https://lcarsj30-cmyk.github.io/lola-store/` no site do PWABuilder (`https://www.pwabuilder.com/`).
+## Como gerar o APK no celular
+1. Extraia os arquivos deste `.zip` e envie `index.html`, `manifest.json` e `sw.js` para o seu repositório `lola-store` no GitHub.
+2. Acesse `https://www.pwabuilder.com/`, cole o link `https://lcarsj30-cmyk.github.io/lola-store/` e gere o pacote Android (`.apk`).

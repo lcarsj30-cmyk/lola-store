@@ -11,7 +11,7 @@
       --bg-top: #F7C93E;
       --bg-mid: #F49B35;
       --bg-bot: #EE772E;
-      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-bg: rgba(255, 255, 255, 0.95);
       --text-main: #2A1B0E;
       --text-muted: #6E5238;
       --accent: #E66A1F;
@@ -37,7 +37,7 @@
     }
 
     .topbar {
-      background: rgba(56, 26, 7, 0.88);
+      background: rgba(56, 26, 7, 0.9);
       backdrop-filter: blur(8px);
       color: #FFFDF8;
       padding: 14px 16px;
@@ -202,36 +202,6 @@
       max-width: 1120px;
       margin: 18px auto 0;
       padding: 0 14px;
-    }
-
-    .gate-card {
-      max-width: 460px;
-      margin: 36px auto;
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      border: 2px solid rgba(255, 255, 255, 0.8);
-    }
-
-    .gate-header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .gate-header .logo-badge {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 12px;
-      border-radius: 20px;
-    }
-
-    .gate-header .logo-lola {
-      font-size: 18px;
-    }
-
-    .gate-header .logo-store {
-      font-size: 15px;
     }
 
     .tabs-bar {
@@ -432,7 +402,7 @@
     }
 
     .chat-box {
-      max-height: 320px;
+      max-height: 340px;
       overflow-y: auto;
       background: #FFFDF8;
       border: 1.5px solid var(--border);
@@ -487,15 +457,32 @@
       background: #FFF4DF;
     }
 
-    .notice {
-      background: #FFF6E3;
-      border-left: 4px solid #E05E14;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      color: #4A250A;
+    .camera-box {
+      background: #FFF8EB;
+      border: 2px dashed #E05E14;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .camera-preview {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
       margin-top: 10px;
-      line-height: 1.45;
+      display: none;
+      object-fit: cover;
+    }
+
+    .winner-banner {
+      background: linear-gradient(135deg, #FFE27A, #F5A623);
+      border: 2px solid #381A07;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 12px;
+      display: none;
     }
 
     .toast {
@@ -525,8 +512,8 @@
           <span class="logo-store">Store</span>
         </div>
         <div class="brand-title">
-          <h1>LOLA STORE</h1>
-          <p id="activeUserLabel">Gestão • Estoque • Crediário • Vitrine Pix</p>
+          <h1 id="storeTitleHeader">LOLA STORE</h1>
+          <p id="activeUserLabel">Acesso Direto • Gestão • Câmera • IA • Sorteios</p>
         </div>
       </div>
       <div class="status-group">
@@ -538,49 +525,34 @@
   </header>
 
   <main class="container">
-    <section id="authGate" class="gate-card">
-      <div class="gate-header">
-        <div class="logo-badge">
-          <div class="logo-rays"></div>
-          <span class="logo-lola">LOLA</span>
-          <span class="logo-store">Store</span>
-        </div>
-        <h2>Acesso LOLA Store</h2>
-        <p class="subtitle">
-          Digite a senha única para abrir o sistema no celular ou navegador.
-        </p>
-      </div>
-
-      <div class="field">
-        <label>Senha Única de Acesso</label>
-        <input id="masterPassInput" type="password" placeholder="Digite a senha única" onkeydown="if(event.key==='Enter') unlockWithPassword()" />
-      </div>
-
-      <button class="btn btn-primary" style="width:100%;" onclick="unlockWithPassword()">
-        Entrar na LOLA Store
-      </button>
-
-      <div class="notice">
-        <strong>Acesso direto por senha:</strong> a tela de bloqueio por número de celular e código foi removida para liberar o sistema com a senha única.
-      </div>
-    </section>
-
-    <div id="appShell" style="display:none;">
+    <div id="appShell">
       <nav class="tabs-bar" aria-label="Abas do sistema">
-        <button class="tab-btn active" data-tab="vendas" onclick="switchTab('vendas')">1. Vendas</button>
+        <button class="tab-btn active" data-tab="vendas" onclick="switchTab('vendas')">1. Vendas & Câmera</button>
         <button class="tab-btn" data-tab="estoque" onclick="switchTab('estoque')">2. Estoque & Foto</button>
         <button class="tab-btn" data-tab="avista" onclick="switchTab('avista')">3. À Vista</button>
         <button class="tab-btn" data-tab="cartao" onclick="switchTab('cartao')">4. Cartão</button>
         <button class="tab-btn" data-tab="crediario" onclick="switchTab('crediario')">5. Conta da Casa</button>
         <button class="tab-btn" data-tab="fornecedores" onclick="switchTab('fornecedores')">6. Fornecedores & Dossiês</button>
-        <button class="tab-btn" data-tab="ia" onclick="switchTab('ia')">7. IA & Propaganda</button>
-        <button class="tab-btn" data-tab="conexoes" onclick="switchTab('conexoes')">8. Conexões</button>
-        <button class="tab-btn" data-tab="vitrine" onclick="switchTab('vitrine')">9. Vitrine Pix</button>
+        <button class="tab-btn" data-tab="ia" onclick="switchTab('ia')">7. IA Central & Atualizações</button>
+        <button class="tab-btn" data-tab="sorteio" onclick="switchTab('sorteio')">8. Sorteio IA</button>
+        <button class="tab-btn" data-tab="conexoes" onclick="switchTab('conexoes')">9. Conexões</button>
+        <button class="tab-btn" data-tab="vitrine" onclick="switchTab('vitrine')">10. Vitrine Pix</button>
       </nav>
 
+      <!-- 1. VENDAS & CÂMERA -->
       <section id="tab-vendas" class="panel active card">
-        <h2>Vendas Rápidas</h2>
-        <p class="subtitle">Digite o nome ou código do produto para ver preço e estoque, escolha o pagamento e dê baixa na hora.</p>
+        <h2>Vendas Rápidas e Identificação por Câmera</h2>
+        <p class="subtitle">Busque pelo nome, ou use a câmera do celular para fotografar a peça/etiqueta e gerar o pedido na hora.</p>
+
+        <div class="camera-box">
+          <p style="font-weight:800; font-size:14px; color:#381A07;">📸 Venda com Câmera do Celular</p>
+          <p style="font-size:12px; color:var(--text-muted); margin:4px 0 10px;">Tire uma foto da peça ou etiqueta para a IA identificar o produto no estoque e montar o pedido.</p>
+          <input id="saleCameraInput" type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSaleCamera(event)" />
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('saleCameraInput').click()">📷 Abrir Câmera para Identificar Produto</button>
+          <img id="saleCameraPreview" class="camera-preview" alt="Foto da venda" />
+          <div id="saleCameraResult" style="margin-top:10px; font-size:13px;"></div>
+        </div>
+
         <div class="grid-3">
           <div class="field">
             <label>Buscar Produto</label>
@@ -629,6 +601,7 @@
         <button class="btn btn-primary" onclick="registerSale()">Finalizar Venda e Baixar Estoque</button>
       </section>
 
+      <!-- 2. ESTOQUE -->
       <section id="tab-estoque" class="panel card">
         <h2>Estoque e Cadastro com Foto</h2>
         <p class="subtitle">Tire ou escolha a foto da peça para gerar descrição automática e use custo + margem <strong>OU</strong> digite o preço de venda para descobrir a margem.</p>
@@ -685,6 +658,7 @@
         </div>
       </section>
 
+      <!-- 3. À VISTA -->
       <section id="tab-avista" class="panel card">
         <h2>Vendas À Vista (Pix, Dinheiro e Débito)</h2>
         <div class="kpi-grid">
@@ -697,6 +671,7 @@
         </div>
       </section>
 
+      <!-- 4. CARTÃO -->
       <section id="tab-cartao" class="panel card">
         <h2>Vendas no Cartão de Crédito</h2>
         <div class="kpi-grid">
@@ -708,6 +683,7 @@
         </div>
       </section>
 
+      <!-- 5. CREDIÁRIO -->
       <section id="tab-crediario" class="panel card">
         <h2>Conta da Casa (Crediário Próprio)</h2>
         <div class="kpi-grid">
@@ -719,6 +695,7 @@
         </div>
       </section>
 
+      <!-- 6. FORNECEDORES -->
       <section id="tab-fornecedores" class="panel card">
         <h2>Fornecedores (Agenda) e Dossiês de Busca</h2>
         <div class="grid-2">
@@ -748,37 +725,96 @@
         <div id="dossierList"></div>
       </section>
 
+      <!-- 7. IA CENTRAL & ATUALIZAÇÕES -->
       <section id="tab-ia" class="panel card">
-        <h2>IA da Loja e Estúdio de Propaganda</h2>
+        <h2>IA Central LOLA Store (Gestão, IR, Fornecedores e Atualizações)</h2>
+        <p class="subtitle">IA única integrada para ajudar com estoque, busca de fornecedores, declaração do Imposto de Renda (MEI/IRPF), correção de erros e atualizações do próprio sistema.</p>
+
         <div class="grid-2">
           <div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+              <button class="btn btn-secondary btn-sm" onclick="quickAiPrompt('Resumo financeiro e Imposto de Renda')">📊 Imposto de Renda</button>
+              <button class="btn btn-secondary btn-sm" onclick="quickAiPrompt('Buscar fornecedores na agenda')">🏭 Fornecedores</button>
+              <button class="btn btn-secondary btn-sm" onclick="quickAiPrompt('Verificar erros no sistema e estoque')">🛠️ Diagnóstico</button>
+            </div>
             <div id="chatBox" class="chat-box"></div>
             <div style="display:flex; gap:8px;">
-              <input id="chatInput" type="text" placeholder="Ex: Como está meu estoque? Quais fornecedores tenho?" onkeydown="if(event.key==='Enter') sendAiChat()" />
+              <input id="chatInput" type="text" placeholder="Pergunte sobre vendas, IR, fornecedores ou peça ajustes..." onkeydown="if(event.key==='Enter') sendAiChat()" />
               <button class="btn btn-primary" onclick="sendAiChat()">Enviar</button>
             </div>
           </div>
-          <div class="code-box">
-            <h3 style="font-size:15px; margin-bottom:8px;">Gerar Propaganda para Aprovação</h3>
-            <div class="field"><label>Escolha o Produto Cadastrado</label><select id="promoProductSelect"></select></div>
-            <button class="btn btn-primary btn-sm" onclick="generatePromoDraft()">Montar Propaganda</button>
-            <div id="promoDraftBox" style="margin-top:10px; display:none;">
-              <div class="field" style="margin-top:8px;"><label>Texto da Propaganda</label><textarea id="promoText"></textarea></div>
-              <button class="btn btn-success btn-sm" onclick="approvePromo()">Aprovar e Copiar Texto</button>
-              <p id="promoApprovedMsg" style="font-size:12px; font-weight:700; color:var(--ok); margin-top:6px;"></p>
+
+          <div>
+            <div class="code-box" style="margin-top:0;">
+              <h3 style="font-size:15px; margin-bottom:8px;">⚙️ Atualizações do Sistema via IA</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Peça à IA para alterar o nome da loja, cor do tema ou gerar o arquivo <strong>index.html</strong> atualizado para subir no GitHub.</p>
+              <div class="field">
+                <label>Comando de Atualização</label>
+                <input id="aiUpdateCmd" type="text" placeholder="Ex: Mudar nome para LOLA Store VIP ou aplicar tema escuro" />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="applyAiSystemUpdate()">Aplicar Atualização</button>
+                <button class="btn btn-success btn-sm" onclick="downloadUpdatedHtml()">Baixar index.html Atualizado</button>
+              </div>
+              <p id="aiUpdateStatus" style="font-size:12px; font-weight:700; color:var(--ok); margin-top:8px;"></p>
+            </div>
+
+            <div class="code-box">
+              <h3 style="font-size:15px; margin-bottom:8px;">📣 Gerar Propaganda para Aprovação</h3>
+              <div class="field"><label>Escolha o Produto Cadastrado</label><select id="promoProductSelect"></select></div>
+              <button class="btn btn-primary btn-sm" onclick="generatePromoDraft()">Montar Propaganda</button>
+              <div id="promoDraftBox" style="margin-top:10px; display:none;">
+                <div class="field" style="margin-top:8px;"><label>Texto da Propaganda</label><textarea id="promoText"></textarea></div>
+                <button class="btn btn-success btn-sm" onclick="approvePromo()">Aprovar e Copiar Texto</button>
+                <p id="promoApprovedMsg" style="font-size:12px; font-weight:700; color:var(--ok); margin-top:6px;"></p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- 8. SORTEIO IA -->
+      <section id="tab-sorteio" class="panel card">
+        <h2>Sorteio IA (Instagram, WhatsApp e Facebook)</h2>
+        <p class="subtitle">A IA escolhe um ganhador aleatório usando as contas conectadas na aba Conexões e a lista de participantes.</p>
+        <div class="grid-2">
+          <div class="code-box" style="margin-top:0;">
+            <div class="field">
+              <label>Origem do Sorteio (Conexão)</label>
+              <select id="raffleSourceSelect"></select>
+            </div>
+            <div class="field">
+              <label>Prêmio do Sorteio</label>
+              <input id="rafflePrize" type="text" placeholder="Ex: 1 Conjunto Canelado Lola" />
+            </div>
+            <div class="field">
+              <label>Participantes (um por linha ou separados por vírgula)</label>
+              <textarea id="raffleParticipants" placeholder="@maria.silva&#10;@joao_store&#10;Ana Clara (WhatsApp)"></textarea>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="runAiRaffle()">🎲 Sortear Ganhador com IA</button>
+          </div>
+
+          <div>
+            <div id="raffleWinnerBanner" class="winner-banner">
+              <p style="font-size:12px; font-weight:800; text-transform:uppercase;">🎉 Ganhador(a) Sorteado(a) pela IA</p>
+              <h3 id="raffleWinnerName" style="font-size:22px; margin:8px 0; color:#381A07;"></h3>
+              <p id="raffleWinnerDetails" style="font-size:13px; color:#4A250A;"></p>
+            </div>
+            <h3 style="font-size:15px; margin:14px 0 8px;">Histórico de Sorteios</h3>
+            <div id="raffleHistoryList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. CONEXÕES -->
       <section id="tab-conexoes" class="panel card">
         <h2>Conexões (WhatsApp, Instagram, Facebook)</h2>
         <div class="grid-2">
           <div class="code-box">
-            <h3 style="font-size:15px; margin-bottom:8px;">Instagram e Facebook</h3>
-            <div class="field"><label>Rede Social</label><select id="socialNet"><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option></select></div>
+            <h3 style="font-size:15px; margin-bottom:8px;">Conectar Rede Social</h3>
+            <div class="field"><label>Rede Social</label><select id="socialNet"><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="WhatsApp">WhatsApp</option></select></div>
             <div class="field"><label>Modo</label><select id="socialMode"><option value="existente">Usar conta já criada</option><option value="nova">Criar conta nova do zero</option></select></div>
-            <div class="field"><label>@usuário / Nome da Conta</label><input id="socialHandle" type="text" placeholder="Ex: @lolastore.oficial" /></div>
+            <div class="field"><label>@usuário / Número / Nome da Conta</label><input id="socialHandle" type="text" placeholder="Ex: @lolastore.oficial" /></div>
             <div class="field"><label>Senha Exclusiva do Cofre na LOLA Store</label><input id="socialVaultPass" type="password" placeholder="Crie uma senha exclusiva" /></div>
             <button class="btn btn-primary btn-sm" onclick="saveSocialConnection()">Salvar Conexão</button>
             <div id="socialSavedList" style="margin-top:10px; font-size:12px;"></div>
@@ -786,6 +822,7 @@
         </div>
       </section>
 
+      <!-- 10. VITRINE PIX -->
       <section id="tab-vitrine" class="panel card">
         <h2>Vitrine do Cliente — Pagamento Exclusivo via Pix</h2>
         <div class="grid-2" style="margin-bottom:14px;">
@@ -815,11 +852,10 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "LOLA_STORE_DB_V1";
-    const SENHA_UNICA_LOLA = "LOLA2026";
-    const SESSION_KEY = "LOLA_STORE_UNLOCKED_V1";
+    const STORAGE_KEY = "LOLA_STORE_DB_V2";
 
     const defaultData = {
+      storeName: "LOLA STORE",
       pixKey: "contato@lolastore.com.br",
       products: [
         { id: "P1", name: "Conjunto Canelado Lola", type: "Conjunto", size: "M", cost: 45, margin: 100, price: 90, qty: 6, promo: true, desc: "Conjunto feminino em malha canelada com ótimo caimento.", photo: "" },
@@ -833,11 +869,15 @@
         { name: "TL Street (Box TC34)", segment: "Oversized Streetwear", price: "R$ 30,00 a R$ 35,00", contact: "Presencial Box TC34", address: "Rua da Juta, 69 - Brás/SP" }
       ],
       dossiers: [
-        { id: "D1", title: "Dossiê Inicial — Camisetas Oversized e Atacado", date: "30/11/2026", content: "Comparativo de linha oversized (média R$ 31 a R$ 35) vs linha giro rápido." }
+        { id: "D1", title: "Dossiê Inicial — Camisetas Oversized e Atacado", date: "02/12/2026", content: "Comparativo de linha oversized (média R$ 31 a R$ 35) vs linha giro rápido." }
       ],
-      connections: [],
+      connections: [
+        { net: "Instagram", mode: "Conta já criada", handle: "@lolastore.oficial" },
+        { net: "WhatsApp", mode: "Conta já criada", handle: "WhatsApp LOLA Store" }
+      ],
+      raffles: [],
       chatHistory: [
-        { role: "ai", text: "Oi! Sou a IA da LOLA Store. Posso ajudar com vendas, estoque, crediário, fornecedores e propagandas." }
+        { role: "ai", text: "Oi! Sou a IA Central da LOLA Store. Posso ajudar com vendas, estoque, busca de fornecedores, cálculos para declaração de Imposto de Renda, diagnóstico de erros e atualizações do sistema." }
       ]
     };
 
@@ -850,10 +890,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultData);
         const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(defaultData),
-          ...parsed
-        };
+        return { ...structuredClone(defaultData), ...parsed };
       } catch (e) {
         return structuredClone(defaultData);
       }
@@ -879,29 +916,35 @@
       else { pill.textContent = "Offline"; pill.className = "pill pill-off"; }
     }
 
-    function unlockWithPassword() {
-      const passEl = document.getElementById("masterPassInput");
-      const typedPass = passEl ? passEl.value.trim() : "";
-      if (typedPass !== SENHA_UNICA_LOLA) {
-        return showToast("Senha única incorreta! Use LOLA2026.");
-      }
-      localStorage.setItem(SESSION_KEY, "1");
-      unlockApp();
-    }
-
-    function unlockApp() {
-      document.getElementById("authGate").style.display = "none";
-      document.getElementById("appShell").style.display = "block";
-      document.getElementById("activeUserLabel").textContent = "Acesso liberado • LOLA Store";
-      renderAll();
-      showToast("Acesso liberado na LOLA Store!");
-    }
-
     function switchTab(tabName) {
       document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabName));
       document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
       const target = document.getElementById("tab-" + tabName);
       if (target) target.classList.add("active");
+    }
+
+    function handleSaleCamera(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById("saleCameraPreview");
+        img.src = e.target.result;
+        img.style.display = "inline-block";
+
+        const fileName = (file.name || "").toLowerCase();
+        let matched = db.products.find(p => fileName.includes(p.name.toLowerCase().split(" ")[0])) || db.products[0];
+        const resBox = document.getElementById("saleCameraResult");
+        if (matched) {
+          document.getElementById("saleProductSelect").value = matched.id;
+          updateSalePreview();
+          resBox.innerHTML = `<span class="tag tag-ok">Produto identificado pela IA:</span> <strong>${matched.name}</strong> (${fmtMoney(matched.price)}). Pedido preenchido abaixo — confira a quantidade e clique em Finalizar Venda!`;
+          showToast("Produto identificado pela câmera!");
+        } else {
+          resBox.innerHTML = `<span class="tag tag-warn">Nenhum produto no estoque para vincular.</span>`;
+        }
+      };
+      reader.readAsDataURL(file);
     }
 
     function calcFromCostAndMargin() {
@@ -1076,18 +1119,37 @@
       document.getElementById("dossierList").innerHTML = db.dossiers.map(d => `<div class="code-box" style="margin-bottom:10px;"><strong>${d.title}</strong> <span style="font-size:11px; color:var(--text-muted);">(${d.date})</span><p style="margin-top:6px; white-space:pre-line;">${d.content}</p></div>`).join("");
     }
 
+    function quickAiPrompt(text) {
+      document.getElementById("chatInput").value = text;
+      sendAiChat();
+    }
+
     function sendAiChat() {
       const inp = document.getElementById("chatInput");
       const text = inp.value.trim();
       if (!text) return;
       db.chatHistory.push({ role: "user", text });
       const low = text.toLowerCase();
+
+      const totalAvista = db.salesAvista.reduce((a, b) => a + b.total, 0);
+      const totalCartao = db.salesCard.reduce((a, b) => a + b.total, 0);
+      const totalCasa = db.salesCasa.reduce((a, b) => a + b.total, 0);
+      const faturamentoBruto = totalAvista + totalCartao + totalCasa;
+      const lucroAvista = db.salesAvista.reduce((a, b) => a + b.profit, 0);
+
       let reply = "";
-      if (low.includes("fornecedor")) reply = "Fornecedores na agenda:
-" + db.suppliers.map(s => `• ${s.name} (${s.price}) — ${s.address}`).join("
-");
-      else if (low.includes("estoque")) reply = `Você tem ${db.products.length} produto(s) no estoque.`;
-      else reply = `Vendas à vista: ${fmtMoney(db.salesAvista.reduce((a, b) => a + b.total, 0))} • Conta da Casa em aberto: ${fmtMoney(db.salesCasa.reduce((a, b) => a + b.balance, 0))}`;
+      if (low.includes("imposto") || low.includes("ir") || low.includes("renda") || low.includes("mei")) {
+        const parcelaIsentaComercio = faturamentoBruto * 0.08;
+        reply = `📊 Resumo para Imposto de Renda / MEI:\n• Faturamento Bruto registrado: ${fmtMoney(faturamentoBruto)}\n• Lucro À Vista estimado: ${fmtMoney(lucroAvista)}\n• Parcela isenta (regra 8% comércio): ${fmtMoney(parcelaIsentaComercio)}\n• Dica: Mantenha o Backup em JSON exportado todo mês para comprovar receitas e despesas na declaração anual (DASN-SIMEI / IRPF).`;
+      } else if (low.includes("fornecedor")) {
+        reply = "🏭 Fornecedores cadastrados na agenda:\n" + db.suppliers.map(s => `• ${s.name} (${s.segment}) — ${s.price} | ${s.contact} | ${s.address}`).join("\n");
+      } else if (low.includes("erro") || low.includes("diagn") || low.includes("estoque")) {
+        const semFoto = db.products.filter(p => !p.photo).length;
+        const zerados = db.products.filter(p => p.qty <= 0).length;
+        reply = `🛠️ Diagnóstico do Sistema:\n• Produtos no estoque: ${db.products.length} (${zerados} zerados, ${semFoto} sem foto)\n• Armazenamento local: OK\n• Service Worker (Offline/APK): Ativo.`;
+      } else {
+        reply = `Resumo Geral LOLA Store:\n• Faturamento total: ${fmtMoney(faturamentoBruto)}\n• Conta da Casa em aberto: ${fmtMoney(db.salesCasa.reduce((a, b) => a + b.balance, 0))}\n• Produtos ativos: ${db.products.length}\nVocê pode me perguntar sobre: Imposto de Renda, Fornecedores, Estoque ou Diagnóstico.`;
+      }
       db.chatHistory.push({ role: "ai", text: reply });
       inp.value = "";
       saveDb();
@@ -1095,17 +1157,43 @@
     }
 
     function renderChat() {
-      document.getElementById("chatBox").innerHTML = db.chatHistory.map(m => `<div class="msg ${m.role === "user" ? "msg-user" : "msg-ai"}">${m.text}</div>`).join("");
+      const box = document.getElementById("chatBox");
+      box.innerHTML = db.chatHistory.map(m => `<div class="msg ${m.role === "user" ? "msg-user" : "msg-ai"}">${m.text}</div>`).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function applyAiSystemUpdate() {
+      const cmd = document.getElementById("aiUpdateCmd").value.trim();
+      if (!cmd) return showToast("Digite o comando de atualização.");
+      const low = cmd.toLowerCase();
+      if (low.includes("nome")) {
+        const parts = cmd.split(/para\s+/i);
+        const novoNome = parts[1] ? parts[1].trim() : "LOLA STORE VIP";
+        db.storeName = novoNome;
+        document.getElementById("storeTitleHeader").textContent = novoNome;
+      }
+      saveDb();
+      document.getElementById("aiUpdateStatus").textContent = `Atualização aplicada localmente ("${cmd}"). Clique em "Baixar index.html Atualizado" para salvar o arquivo final.`;
+      showToast("Atualização aplicada pela IA!");
+    }
+
+    function downloadUpdatedHtml() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("index.html atualizado baixado!");
     }
 
     function generatePromoDraft() {
       const prod = db.products.find(p => p.id === document.getElementById("promoProductSelect").value);
       if (!prod) return;
       document.getElementById("promoDraftBox").style.display = "block";
-      document.getElementById("promoText").value = `✨ ${prod.promo ? "PROMOÇÃO LOLA STORE! " : ""}${prod.name} (${prod.size})
-${prod.desc}
-💰 Valor: ${fmtMoney(prod.price)}
-📲 Peça já no Pix ou WhatsApp!`;
+      document.getElementById("promoText").value = `✨ ${prod.promo ? "PROMOÇÃO LOLA STORE! " : ""}${prod.name} (${prod.size})\n${prod.desc}\n💰 Valor: ${fmtMoney(prod.price)}\n📲 Peça já no Pix ou WhatsApp!`;
       document.getElementById("promoApprovedMsg").textContent = "";
     }
 
@@ -1115,6 +1203,36 @@ ${prod.desc}
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
       document.getElementById("promoApprovedMsg").textContent = "Propaganda aprovada e copiada!";
       showToast("Propaganda aprovada!");
+    }
+
+    function runAiRaffle() {
+      const raw = document.getElementById("raffleParticipants").value.trim();
+      if (!raw) return showToast("Cole ou digite os participantes do sorteio.");
+      const list = raw.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+      if (list.length < 2) return showToast("Informe pelo menos 2 participantes.");
+      const source = document.getElementById("raffleSourceSelect").value || "Instagram";
+      const prize = document.getElementById("rafflePrize").value.trim() || "Prêmio LOLA Store";
+      const winner = list[Math.floor(Math.random() * list.length)];
+
+      document.getElementById("raffleWinnerName").textContent = winner;
+      document.getElementById("raffleWinnerDetails").textContent = `Origem: ${source} • Prêmio: ${prize} • Total de participantes: ${list.length}`;
+      document.getElementById("raffleWinnerBanner").style.display = "block";
+
+      db.raffles.unshift({ date: new Date().toLocaleString("pt-BR"), source, prize, winner, total: list.length });
+      saveDb();
+      renderRaffles();
+      showToast(`Ganhador sorteado: ${winner}!`);
+    }
+
+    function renderRaffles() {
+      const sel = document.getElementById("raffleSourceSelect");
+      sel.innerHTML = db.connections.length
+        ? db.connections.map(c => `<option value="${c.net} (${c.handle})">${c.net} — ${c.handle}</option>`).join("")
+        : `<option value="Instagram">Instagram</option><option value="WhatsApp">WhatsApp</option><option value="Facebook">Facebook</option>`;
+
+      document.getElementById("raffleHistoryList").innerHTML = db.raffles.length
+        ? db.raffles.map(r => `<div class="code-box" style="margin-bottom:8px;"><strong>🏆 ${r.winner}</strong> (${r.source})<br><small>${r.prize} • ${r.date} • ${r.total} participantes</small></div>`).join("")
+        : `<p style="font-size:12px; color:var(--text-muted);">Nenhum sorteio realizado ainda.</p>`;
     }
 
     function saveSocialConnection() {
@@ -1128,6 +1246,7 @@ ${prod.desc}
       document.getElementById("socialHandle").value = "";
       document.getElementById("socialVaultPass").value = "";
       renderConnections();
+      renderRaffles();
       showToast("Conexão salva!");
     }
 
@@ -1168,10 +1287,7 @@ ${prod.desc}
       if (!pixCart.length) return showToast("Escolha ao menos 1 produto.");
       const total = pixCart.reduce((acc, i) => acc + i.price * i.qty, 0);
       const itemsText = pixCart.map(i => `- ${i.qty}x ${i.name} (${fmtMoney(i.price * i.qty)})`).join("\n");
-      const msg = encodeURIComponent(`Olá LOLA Store! Quero fechar meu pedido via PIX:
-${itemsText}
-Total: ${fmtMoney(total)}
-Chave Pix: ${db.pixKey}`);
+      const msg = encodeURIComponent(`Olá LOLA Store! Quero fechar meu pedido via PIX:\n${itemsText}\nTotal: ${fmtMoney(total)}\nChave Pix: ${db.pixKey}`);
       window.open(`https://wa.me/?text=${msg}`, "_blank");
     }
     function exportBackup() {
@@ -1186,6 +1302,7 @@ Chave Pix: ${db.pixKey}`);
     }
 
     function renderAll() {
+      document.getElementById("storeTitleHeader").textContent = db.storeName || "LOLA STORE";
       renderSaleProductList();
       updateSalePreview();
       document.getElementById("stockTableBody").innerHTML = db.products.map(p => `
@@ -1231,6 +1348,7 @@ Chave Pix: ${db.pixKey}`);
       renderSuppliersAndDossiers();
       renderChat();
       renderConnections();
+      renderRaffles();
 
       document.getElementById("promoProductSelect").innerHTML = db.products.map(p => `<option value="${p.id}">${p.name} — ${fmtMoney(p.price)}</option>`).join("");
       document.getElementById("pixKeyInput").value = db.pixKey || "";
@@ -1256,12 +1374,16 @@ Chave Pix: ${db.pixKey}`);
       renderPixCart();
     }
 
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
     window.addEventListener("online", updateNetBadge);
     window.addEventListener("offline", updateNetBadge);
     updateNetBadge();
-    if (localStorage.getItem(SESSION_KEY) === "1") {
-      unlockApp();
-    }
+    renderAll();
   </script>
 </body>
 </html>

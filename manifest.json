@@ -1,7 +1,7 @@
 {
   "name": "LOLA Store — Sistema de Gestão e Vendas",
   "short_name": "LOLA Store",
-  "description": "Sistema de Gestão, Estoque, Crediário e Vitrine Pix da LOLA Store",
+  "description": "Sistema de Gestão, Estoque, Câmera, IA Central, Sorteios e Vitrine Pix da LOLA Store",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
