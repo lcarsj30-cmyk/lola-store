@@ -1,18 +1,20 @@
-# LOLA STORE — Pacote ZIP Atualizado
+# LOLA STORE — Pacote ZIP Atualizado (v2)
 
-Este arquivo .zip contém os arquivos corrigidos da LOLA Store prontos para hospedagem no GitHub Pages e empacotamento no PWABuilder.
+Este arquivo .zip contém os arquivos corrigidos da LOLA Store com os ícones PNG 192x192 e 512x512 exigidos pelo PWABuilder.
 
 ## Senha única de acesso
 - Senha: LOLA2026
 
 ## Arquivos incluídos neste ZIP
-- index.html: Sistema completo com registro do Service Worker (sw.js) e correções de texto.
-- manifest.json: Manifesto PWA validado com ícone embutido, start_url e scope ajustados.
+- index.html: Sistema completo com registro do Service Worker (sw.js).
+- manifest.json: Manifesto PWA apontando para os ícones PNG locais.
+- icon-192.png: Ícone PNG 192x192 da LOLA Store.
+- icon-512.png: Ícone PNG 512x512 da LOLA Store.
 - sw.js: Suporte para funcionamento offline.
 - LEIA-ME.txt: Este guia rápido.
 
 ## Como usar
 1. Extraia o arquivo .zip no celular ou computador.
-2. Envie e substitua index.html, manifest.json e sw.js no repositório lola-store no GitHub.
+2. Envie TODOS os arquivos (incluindo icon-192.png e icon-512.png) para o repositório lola-store no GitHub.
 3. Aguarde o GitHub Pages atualizar (https://lcarsj30-cmyk.github.io/lola-store/).
 4. Cole o link no PWABuilder (https://www.pwabuilder.com/) e gere o pacote Android (.apk).
